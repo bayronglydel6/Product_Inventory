@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Inventory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">▦</span>
+      INVENTORY
+    </div>
+
+    <nav>
+      <a class="nav-link active" href="#dashboard">▦ Dashboard</a>
+      <a class="nav-link" href="#products">▤ Products</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="profile-avatar">AD</div>
+      <div>
+        <strong>Administrator</strong>
+        <small>Inventory Manager</small>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content" id="dashboard">
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">INVENTORY MANAGEMENT</p>
+        <h1>Product Inventory</h1>
+        <p class="subtitle">
+          Manage and monitor your products in one place.
+        </p>
+      </div>
+
+      <button class="primary-btn" id="addProductBtn">
+        + Add Product
+      </button>
+    </header>
+
+    <section class="stats-grid">
+
+      <article class="stat-card">
+        <div class="stat-icon purple">▤</div>
+        <div class="stat-label">Total Products</div>
+        <div class="stat-value" id="totalProducts">0</div>
+        <div class="stat-note">Unique product items</div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon blue">▦</div>
+        <div class="stat-label">Total Stock</div>
+        <div class="stat-value" id="totalStock">0</div>
+        <div class="stat-note">Units in inventory</div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon orange">⚠</div>
+        <div class="stat-label">Low Stock</div>
+        <div class="stat-value" id="lowStock">0</div>
+        <div class="stat-note">Products needing attention</div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon green">₱</div>
+        <div class="stat-label">Inventory Value</div>
+        <div class="stat-value" id="inventoryValue">₱0.00</div>
+        <div class="stat-note">Based on product cost</div>
+      </article>
+
+    </section>
+
+    <section class="panel" id="products">
+
+      <div class="panel-heading">
+        <h2>Product List</h2>
+        <p>View, search, and manage your inventory.</p>
+      </div>
+
+      <div class="toolbar">
+
+        <label class="search-box">
+          <span>⌕</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search product name or SKU..."
+          >
+        </label>
+
+        <select id="categoryFilter">
+          <option value="">All Categories</option>
+        </select>
+
+        <select id="statusFilter">
+          <option value="">All Stock Status</option>
+          <option value="In Stock">In Stock</option>
+          <option value="Low Stock">Low Stock</option>
+          <option value="Out of Stock">Out of Stock</option>
+        </select>
+
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>PRODUCT</th>
+              <th>SKU</th>
+              <th>CATEGORY</th>
+              <th>PRICE</th>
+              <th>QUANTITY</th>
+              <th>STATUS</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+
+          <tbody id="productTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="table-footer" id="tableFooter">
+        Showing 0 products
+      </div>
+
+    </section>
+
+    <footer>
+      Product Inventory Management System
+      <span>© 2026</span>
+    </footer>
+
+  </main>
+
+  <!-- Add / Edit Product Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+
+    <section class="modal">
+
+      <div class="modal-heading">
+        <div>
+          <h2 id="modalTitle">Add New Product</h2>
+          <p>Enter the product details below.</p>
+        </div>
+
+        <button class="close-btn" id="closeModalBtn">
+          ×
+        </button>
+      </div>
+
+      <form id="productForm">
+
+        <input type="hidden" id="productId">
+
+        <div class="form-grid">
+
+          <label>
+            Product Name *
+            <input
+              type="text"
+              id="productName"
+              required
+              placeholder="e.g. Wireless Mouse"
+            >
+          </label>
+
+          <label>
+            SKU / Product Code *
+            <input
+              type="text"
+              id="productSku"
+              required
+              placeholder="e.g. WM-001"
+            >
+          </label>
+
+          <label>
+            Category *
+            <select id="productCategory" required>
+              <option value="">Select category</option>
+              <option>Electronics</option>
+              <option>Accessories</option>
+              <option>Office Supplies</option>
+              <option>Home & Living</option>
+              <option>Others</option>
+            </select>
+          </label>
+
+          <label>
+            Unit Price (₱) *
+            <input
+              type="number"
+              id="productPrice"
+              required
+              min="0"
+              step="0.01"
+              placeholder="0.00"
+            >
+          </label>
+
+          <label>
+            Quantity *
+            <input
+              type="number"
+              id="productQuantity"
+              required
+              min="0"
+              step="1"
+              placeholder="0"
+            >
+          </label>
+
+          <label>
+            Low Stock Alert *
+            <input
+              type="number"
+              id="productThreshold"
+              required
+              min="0"
+              step="1"
+              value="5"
+            >
+          </label>
+
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="secondary-btn" id="cancelBtn">
+            Cancel
+          </button>
+
+          <button type="submit" class="primary-btn" id="saveProductBtn">
+            Save Product
+          </button>
+        </div>
+
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
